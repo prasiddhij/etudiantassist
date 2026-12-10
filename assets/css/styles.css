@@ -53,3 +53,9 @@ html[data-theme="dark"] .footer{border-color:#2a3950!important;color:#a6b5ca!imp
 .brand-name span:last-child{color:#b08a3d;font-style:italic}
 [data-theme=dark] .brand-name span:first-child{color:#edf2fb}
 @media(max-width:540px){.brand{font-size:20px;gap:7px}.brand-mark{width:39px;height:39px;flex-basis:39px}}
+
+/* Compact header identity */
+.header .brand{gap:7px;font-size:18px;letter-spacing:-.025em}
+.header .brand-mark{width:29px;height:29px;flex:0 0 29px}
+.header .brand-name{line-height:1}
+@media(max-width:540px){.header .brand{font-size:17px;gap:6px}.header .brand-mark{width:26px;height:26px;flex-basis:26px}}
