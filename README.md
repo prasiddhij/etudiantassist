@@ -10,6 +10,42 @@ The live site is published through GitHub Pages. If a deployment has just been u
 
 The site is organised around three activities: **Learn** with study materials, **Build** with project guides, and **Investigate** with research references.
 
+## Application preview and screenshots
+
+**[Open the live application](https://prasiddhij.github.io/etudiantassist/)** to explore the study library, project laboratory and active-recall learning interface.
+
+> **Screenshot status:** The repository does not currently contain verified application screenshot files, so this README does not embed invented or unrelated images. Add genuine browser captures under `docs/screenshots/` and embed them here when available. Suggested captures: homepage, study-resource filters, project detail/milestones and learning practice.
+
+## System architecture
+
+```mermaid
+flowchart TD
+    V[Visitor] --> H[index.html]
+    H --> CSS[assets/css/styles.css]
+    H --> APP[assets/js/app.js]
+    APP --> DATA[assets/js/data.js]
+    APP --> STORE[Browser localStorage]
+    V --> L[learn.html]
+    L --> LS[assets/js/learning.js]
+    LS --> DATA
+    LS --> STORE
+    DATA --> R[Study resources]
+    DATA --> P[Project guides]
+    DATA --> Q[Research catalogue]
+```
+
+## Implementation and design decisions
+
+- **Static-first delivery:** HTML, CSS and browser JavaScript keep the current site inexpensive to host and easy to inspect without a server.
+- **Separation of concerns:** page structure, shared styling, catalogue data and interaction logic live in separate files.
+- **Client-side persistence:** bookmarks, theme preference and milestone progress use browser localStorage; they are local to the current browser and are not account-synchronised.
+- **Learning interaction:** the learning page provides active-recall practice without requiring a backend.
+- **Evolution boundary:** the architecture document describes when an API and PostgreSQL become justified. They are a future design, not part of the current deployment.
+
+## Engineering contribution
+
+The repository demonstrates the integration of a searchable academic catalogue, browser-persisted user preferences, project milestone tracking, an active-recall interface and accessibility automation. The implementation is documented in the source tree and the architecture and test-plan documents.
+
 ## What the project does
 
 ### Study materials
