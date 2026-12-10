@@ -59,3 +59,10 @@ html[data-theme="dark"] .footer{border-color:#2a3950!important;color:#a6b5ca!imp
 .header .brand-mark{width:29px;height:29px;flex:0 0 29px}
 .header .brand-name{line-height:1}
 @media(max-width:540px){.header .brand{font-size:17px;gap:6px}.header .brand-mark{width:26px;height:26px;flex-basis:26px}}
+
+/* Text-only header: logo mark removed */
+.header .brand{gap:0;font-family:Georgia,"Times New Roman",serif;font-size:20px;font-weight:600;letter-spacing:-.035em}
+.header .brand-mark{display:none!important}
+.header .brand-name{display:none!important}
+.header .brand-text-only{color:var(--ink)}
+.header .brand-text-only::first-letter{color:var(--ink)}
