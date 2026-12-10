@@ -10,11 +10,11 @@ The live site is published through GitHub Pages. If a deployment has just been u
 
 The site is organised around three activities: **Learn** with study materials, **Build** with project guides, and **Investigate** with research references.
 
-## Application preview and screenshots
+## Application preview
+
+![Screenshot of the etudiantassist engineering student workspace](assets/screenshots/etudiantassist-preview.jpg)
 
 **[Open the live application](https://prasiddhij.github.io/etudiantassist/)** to explore the study library, project laboratory and active-recall learning interface.
-
-> **Screenshot status:** The repository does not currently contain verified application screenshot files, so this README does not embed invented or unrelated images. Add genuine browser captures under `docs/screenshots/` and embed them here when available. Suggested captures: homepage, study-resource filters, project detail/milestones and learning practice.
 
 ## System architecture
 
@@ -115,7 +115,9 @@ etudiantassist/
 ├── learn.html
 ├── assets/
 │   ├── css/ (shared styles and learning-lab styles)
-│   └── js/ (catalogue data, homepage logic, learning-lab logic)
+│   ├── js/ (catalogue data, homepage logic, learning-lab logic)
+│   └── screenshots/
+│       └── etudiantassist-preview.jpg
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   ├── RESEARCH_AUDIT.md
@@ -126,63 +128,7 @@ etudiantassist/
 ├── playwright.config.js
 ├── .github/workflows/accessibility.yml
 ├── study-notes.html
-├── 01_Programming_Fundamentals_Structured_Notes.pdf
-├── 02_Engineering_Mathematics_I_Formula_Sheet.pdf
-├── 03_Data_Structures_Practice_Questions.pdf
-├── 04_Digital_Electronics_Revision_Notes.pdf
-├── 05_Network_Theory_Formula_Sheet.pdf
-├── 06_Electronic_Devices_Practice_Set.pdf
-├── 07_Engineering_Mechanics_Worked_Concepts.pdf
-├── 08_Thermodynamics_Formula_Sheet.pdf
-├── 09_Fluid_Mechanics_Practice_Questions.pdf
-├── 10_Building_Materials_Study_Notes.pdf
-├── 11_Surveying_Formula_Sheet.pdf
-├── 12_Structural_Analysis_Practice_Set.pdf
-├── notes.pdf
-├── study-library.pdf
-├── EngiHub_12_Separate_Engineering_Notes_PDFs (4).zip
-├── robots.txt
-├── sitemap.xml
-└── googlece3c24f6532a9804.html
+└── subject study PDFs
 ```
 
-The repository also contains the PDF collection ZIP archive and combined PDF resources shown above. The main site links to the individual subject PDFs through the study-notes page.
-
-## Accessibility testing
-
-Install the development dependencies and run the automated browser checks:
-
-```bash
-npm install
-npx playwright install chromium
-npm run test:a11y
-```
-
-GitHub Actions runs the same Playwright + axe-core checks on pushes to `main` or `platform-foundation` and on pull requests targeting `main`. Automated scans do not replace keyboard, screen-reader, zoom and contrast checks; see `docs/ACCESSIBILITY_TEST_PLAN.md`.
-
-## Deployment
-
-The site is made of static files and is published through GitHub Pages. The public website is **[https://prasiddhij.github.io/etudiantassist/](https://prasiddhij.github.io/etudiantassist/)**.
-
-For GitHub Pages:
-1. Open the repository's **Settings → Pages**.
-2. Select **Deploy from a branch**.
-3. Choose the `main` branch and the repository root (`/`) as the publishing source, if that is the configured layout.
-4. Save and wait for the Pages deployment to complete.
-
-Repository: [https://github.com/prasiddhij/etudiantassist](https://github.com/prasiddhij/etudiantassist)
-
-## Data and limitations
-
-- The resource, project and research collections are maintained in `assets/js/data.js`.
-- Bookmarks, theme preference and project milestone progress are stored in the current browser only. They are not synchronised between devices.
-- The research catalogue contains both DOI-linked references and topic-discovery links. The audit checklist is in `docs/RESEARCH_AUDIT.md`; entries are not to be described as fully verified until each title, author list, year and DOI has been matched to publisher/Crossref metadata.
-- The site is an educational resource hub, not an official university learning-management system.
-
-## Copyright and reuse
-
-The repository does not declare an open-source license. The absence of a license does not grant permission for unrestricted reuse. Third-party papers, libraries, fonts and other materials remain subject to their respective owners' terms and licenses.
-
----
-
-Created by **Prasiddhi B**.
+The repository also contains the PDF collection ZIP archive and combined PDF resources. The main site links to the individual subject PDFs through the study-notes page.
