@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Practice engineering and computing fundamentals with short active-recall quizzes.">
+<meta name="theme-color" content="#0b1220">
+<title>Learning Lab — etudiantassist</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/learning.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to learning activity</a>
+<header class="header"><div class="container nav">
+<a class="brand" href="index.html"><span class="mark">E</span>etudiantassist</a>
+<nav class="links" aria-label="Main navigation"><a href="index.html">Home</a><a href="index.html#study">Study materials</a><a href="index.html#projects">Projects</a><a href="index.html#research">Research</a><a class="active" href="learn.html" aria-current="page">Learning lab</a></nav>
+</div></header>
+<main id="main" class="container learning-main">
+<p class="eyebrow">Active recall · Short practice</p>
+<h1 class="learning-title">Learning <span>lab.</span></h1>
+<p class="lead">Answer a short question, check the explanation and build understanding one concept at a time.</p>
+<section class="panel quiz-panel" aria-labelledby="quiz-heading">
+<div class="quiz-top"><span class="tag green" id="topic">Computing fundamentals</span><span class="small" id="counter">Question 1 of 5</span></div>
+<div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progress"><span id="progressFill"></span></div>
+<h2 id="quiz-heading">Which data structure follows the FIFO principle?</h2>
+<form id="answerForm">
+<fieldset class="answer-options" id="options"><legend class="small">Choose one answer</legend></fieldset>
+<button class="btn" id="checkAnswer" type="submit" disabled>Check answer</button>
+</form>
+<div id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+<div class="quiz-actions"><button class="btn secondary" id="nextQuestion" type="button" hidden>Next question →</button><button class="btn ghost" id="restart" type="button">Restart session</button></div>
+<p class="small" id="score" aria-live="polite">Score: 0 / 0</p>
+</section>
+<p class="small learning-note">Progress is kept only in this browser session. This practice activity is a learning aid, not a graded assessment.</p>
+</main>
+<script type="module" src="assets/js/learning.js"></script>
+</body></html>

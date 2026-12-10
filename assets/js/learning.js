@@ -1,0 +1,20 @@
+const questions=[
+{topic:"Computing fundamentals",question:"Which data structure follows the FIFO principle?",options:["Stack","Queue","Tree","Graph"],answer:1,explanation:"A queue is First In, First Out: the earliest inserted item is the first one removed."},
+{topic:"Programming",question:"What is the main purpose of a function in a program?",options:["To group reusable instructions","To store every program variable globally","To replace all data structures","To stop a program permanently"],answer:0,explanation:"Functions package instructions into named units that can be reused and tested independently."},
+{topic:"Algorithms",question:"What does Big-O notation primarily describe?",options:["The exact runtime in seconds","The growth of resource use as input size grows","The number of lines in source code","The computer's clock speed"],answer:1,explanation:"Big-O describes an upper-bound growth rate, helping compare how algorithms scale with input size."},
+{topic:"Digital logic",question:"For an AND gate, when is the output 1?",options:["When either input is 1","Only when all inputs are 1","Only when all inputs are 0","Whenever inputs differ"],answer:1,explanation:"An AND gate produces 1 only when every input is 1."},
+{topic:"Engineering mathematics",question:"What is the derivative of a constant?",options:["1","The constant itself","0","It depends on the constant's sign"],answer:2,explanation:"A constant does not change with the variable, so its rate of change is zero."}
+];
+let order=[...questions.keys()],position=0,score=0,answered=0,locked=false;
+const $=id=>document.getElementById(id);
+function render(){
+ const q=questions[order[position]];locked=false;$("topic").textContent=q.topic;$("counter").textContent="Question "+(position+1)+" of "+order.length;$("quiz-heading").textContent=q.question;
+ $("options").innerHTML='<legend class="small">Choose one answer</legend>'+q.options.map((v,i)=>'<label class="answer-option"><input type="radio" name="answer" value="'+i+'"><span>'+v+'</span></label>').join("");
+ $("checkAnswer").disabled=true;$("nextQuestion").hidden=true;$("feedback").hidden=true;$("progress").setAttribute("aria-valuenow",String(answered));$("progressFill").style.width=(answered/order.length*100)+"%";$("score").textContent="Score: "+score+" / "+answered;
+ $("options").querySelectorAll("input").forEach(input=>input.addEventListener("change",()=>{$("checkAnswer").disabled=false}));
+ $("checkAnswer").focus();
+}
+$("answerForm").addEventListener("submit",e=>{e.preventDefault();if(locked)return;const chosen=$("options").querySelector('input[name="answer"]:checked');if(!chosen)return;locked=true;answered++;const q=questions[order[position]],correct=Number(chosen.value)===q.answer;if(correct)score++;$("options").querySelectorAll("input").forEach(x=>x.disabled=true);$("feedback").hidden=false;$("feedback").innerHTML='<strong>'+(correct?"Correct.":"Not quite.")+'</strong>'+q.explanation;$("checkAnswer").disabled=true;$("nextQuestion").hidden=false;$("nextQuestion").textContent=position===order.length-1?"See session result":"Next question →";$("progress").setAttribute("aria-valuenow",String(answered));$("progressFill").style.width=(answered/order.length*100)+"%";$("score").textContent="Score: "+score+" / "+answered;$("nextQuestion").focus()});
+$("nextQuestion").addEventListener("click",()=>{if(position<order.length-1){position++;render()}else{$("quiz-heading").textContent="Session complete";$("options").innerHTML="";$("answerForm").hidden=true;$("feedback").hidden=false;$("feedback").innerHTML="<strong>You scored "+score+" out of "+order.length+".</strong> Review any explanations above and restart when you are ready.";$("nextQuestion").hidden=true;$("progress").setAttribute("aria-valuenow",String(order.length));$("progressFill").style.width="100%";$("score").textContent="Final score: "+score+" / "+order.length;$("restart").focus()}});
+$("restart").addEventListener("click",()=>{order=[...questions.keys()];position=0;score=0;answered=0;$("answerForm").hidden=false;render()});
+render();
