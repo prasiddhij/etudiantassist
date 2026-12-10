@@ -1,0 +1,30 @@
+# Platform architecture
+
+## Current implementation
+The site is a static, browser-rendered application. The homepage now separates semantic HTML, CSS, data and page behaviour:
+- `index.html`: document structure and page content.
+- `assets/css/styles.css`: shared design system and responsive styles.
+- `assets/js/data.js`: resource, project and research catalogues.
+- `assets/js/app.js`: homepage rendering and browser interactions.
+- `learn.html` and `assets/js/learning.js`: accessible active-recall practice.
+
+## Backend and database evolution
+Do not add a production database until accounts, cross-device synchronisation, user-generated content or admin publishing are required. At that point introduce a versioned API boundary and a managed relational database (PostgreSQL is the default recommendation).
+
+Proposed service boundaries:
+- `/api/v1/resources`: published study resources and metadata.
+- `/api/v1/projects`: project guides and milestones.
+- `/api/v1/research`: curated scholarly references.
+- `/api/v1/progress`: authenticated learner progress and bookmarks.
+
+Proposed core tables: `users`, `resources`, `projects`, `research_references`, `bookmarks`, `learning_attempts`. Use UUID primary keys, created/updated timestamps, foreign keys, unique DOI constraints where present, and server-side validation. Keep passwords out of application tables by using a managed identity provider. Enforce ownership on every personal-progress endpoint and never trust user IDs supplied by the browser.
+
+Migration sequence:
+1. Define OpenAPI contracts and data validation while the static app remains deployable.
+2. Move catalogue records from `data.js` into versioned JSON/API responses.
+3. Add authentication only when personal accounts are needed.
+4. Persist bookmarks and learning attempts after privacy, retention and export requirements are defined.
+5. Add database migrations, backups, monitoring, rate limits and deployment secrets before public launch.
+
+## Security and operations
+Use HTTPS, restrictive CORS, secure session handling, least-privilege database credentials, environment-based secrets, input validation, output encoding and dependency updates. Never commit API keys or production credentials. The static frontend must remain usable if the API is unavailable.
