@@ -87,8 +87,6 @@ etudiantassist/
 ├── notes.pdf
 ├── study-library.pdf
 ├── EngiHub_12_Separate_Engineering_Notes_PDFs (4).zip
-├── copyright.html
-├── terms.html
 ├── robots.txt
 ├── sitemap.xml
 └── googlece3c24f6532a9804.html
@@ -115,9 +113,9 @@ Repository: [https://github.com/prasiddhij/etudiantassist](https://github.com/pr
 - Research descriptions are brief reading aids. Some entries are scholarly search starting points rather than a direct link to a single paper; verify bibliographic details before citing them in academic work.
 - The site is an educational resource hub, not an official university learning-management system.
 
-## Copyright
+## Copyright and reuse
 
-Project notices are available in [copyright.html](copyright.html) and [terms.html](terms.html). The repository does not declare an open-source license. Unless a separate license is added, reuse should not be assumed to be unrestricted.
+The repository does not declare an open-source license. The absence of a license does not grant permission for unrestricted reuse. Third-party papers, libraries, fonts and other materials remain subject to their respective owners' terms and licenses.
 
 ---
 
