@@ -44,3 +44,12 @@ html[data-theme="dark"] .footer{border-color:#2a3950!important;color:#a6b5ca!imp
 
 /* WCAG AA: keep primary-action text dark on the light blue dark-theme accent. */
 [data-theme="dark"] .btn:not(.secondary):not(.ghost){color:#101827}
+
+
+/* Explicitly remove the legacy academic logo mark from every header */
+header.header .brand .mark,
+header.header .brand img,
+header.header .brand svg,
+header.header .brand picture,
+header.header .brand [class*="logo"] {display:none!important;visibility:hidden!important}
+header.header .brand{display:inline-flex!important;gap:0!important;background:none!important;padding-left:0!important}
