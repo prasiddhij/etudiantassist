@@ -2,6 +2,12 @@
 
 **etudiantassist** is a static academic workspace for engineering students. It brings together subject-wise study resources, project roadmaps and research starting points in one searchable interface.
 
+## Live website
+
+**[Visit etudiantassist](https://prasiddhij.github.io/etudiantassist/)**
+
+The live site is published through GitHub Pages. If a deployment has just been updated, allow the Pages build to finish and refresh the site.
+
 The site is organised around three activities: **Learn** with study materials, **Build** with project guides, and **Investigate** with research references.
 
 ## What the project does
@@ -44,7 +50,7 @@ The deployed application remains static: it does not yet include a production AP
 
 ## Run locally
 
-### Option 1: Open directly
+### Run with a local HTTP server
 
 1. Clone the repository:
 
@@ -54,14 +60,6 @@ The deployed application remains static: it does not yet include a production AP
    ```
 
 2. Start a local HTTP server (recommended because the site uses JavaScript modules):
-
-   ```bash
-   python -m http.server 8000
-   ```
-
-3. Open [http://localhost:8000](http://localhost:8000) in a modern browser.
-
-### Option 2: Use a local HTTP server
 
 Using Python:
 
@@ -128,7 +126,7 @@ GitHub Actions runs the same Playwright + axe-core checks on pushes to `main` or
 
 ## Deployment
 
-The site is made of static files and can be hosted on GitHub Pages or another static hosting service.
+The site is made of static files and is published through GitHub Pages. The public website is **[https://prasiddhij.github.io/etudiantassist/](https://prasiddhij.github.io/etudiantassist/)**.
 
 For GitHub Pages:
 1. Open the repository's **Settings → Pages**.
