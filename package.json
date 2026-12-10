@@ -1,0 +1,13 @@
+{
+  "name": "etudiantassist",
+  "private": true,
+  "version": "1.1.0",
+  "description": "Accessible learning tools and engineering study resources.",
+  "scripts": {
+    "test:a11y": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.56.1"
+  }
+}
