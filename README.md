@@ -36,10 +36,11 @@ This repository is a static front-end project. The current implementation uses:
 
 - **HTML5** for page structure and content.
 - **CSS3** for responsive layout, cards, theme variables, dark-mode styling and modal presentation.
-- **Vanilla JavaScript (ES6+)** for filtering, rendering cards, search, bookmarks, project progress, citation copying, theme switching and navigation.
+- **Vanilla JavaScript ES modules** for catalogue data, homepage interactions and the interactive learning lab.
 - **Browser localStorage** for bookmarks, theme preference and project milestone progress.
+- **Playwright + axe-core** for automated accessibility scans in CI.
 
-There is no Node.js build system, backend server, database, or framework required by the current website. The interface and its data are embedded in the HTML files.
+The deployed application remains static: it does not yet include a production API or database. See `docs/ARCHITECTURE.md` for a staged backend and PostgreSQL evolution plan.
 
 ## Run locally
 
@@ -52,7 +53,13 @@ There is no Node.js build system, backend server, database, or framework require
    cd etudiantassist
    ```
 
-2. Open `index.html` in a modern web browser.
+2. Start a local HTTP server (recommended because the site uses JavaScript modules):
+
+   ```bash
+   python -m http.server 8000
+   ```
+
+3. Open [http://localhost:8000](http://localhost:8000) in a modern browser.
 
 ### Option 2: Use a local HTTP server
 
@@ -71,6 +78,19 @@ You can also use the VS Code **Live Server** extension and open the local addres
 ```text
 etudiantassist/
 ├── index.html
+├── learn.html
+├── assets/
+│   ├── css/ (shared styles and learning-lab styles)
+│   └── js/ (catalogue data, homepage logic, learning-lab logic)
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── RESEARCH_AUDIT.md
+│   └── ACCESSIBILITY_TEST_PLAN.md
+├── tests/
+│   └── accessibility.spec.js
+├── package.json
+├── playwright.config.js
+├── .github/workflows/accessibility.yml
 ├── study-notes.html
 ├── 01_Programming_Fundamentals_Structured_Notes.pdf
 ├── 02_Engineering_Mathematics_I_Formula_Sheet.pdf
@@ -94,6 +114,18 @@ etudiantassist/
 
 The repository also contains the PDF collection ZIP archive and combined PDF resources shown above. The main site links to the individual subject PDFs through the study-notes page.
 
+## Accessibility testing
+
+Install the development dependencies and run the automated browser checks:
+
+```bash
+npm install
+npx playwright install chromium
+npm run test:a11y
+```
+
+GitHub Actions runs the same Playwright + axe-core checks on pushes to `main` or `platform-foundation` and on pull requests targeting `main`. Automated scans do not replace keyboard, screen-reader, zoom and contrast checks; see `docs/ACCESSIBILITY_TEST_PLAN.md`.
+
 ## Deployment
 
 The site is made of static files and can be hosted on GitHub Pages or another static hosting service.
@@ -108,9 +140,9 @@ Repository: [https://github.com/prasiddhij/etudiantassist](https://github.com/pr
 
 ## Data and limitations
 
-- The resource, project and research collections are defined directly in the front-end JavaScript within `index.html`.
+- The resource, project and research collections are maintained in `assets/js/data.js`.
 - Bookmarks, theme preference and project milestone progress are stored in the current browser only. They are not synchronised between devices.
-- Research descriptions are brief reading aids. Some entries are scholarly search starting points rather than a direct link to a single paper; verify bibliographic details before citing them in academic work.
+- The research catalogue contains both DOI-linked references and topic-discovery links. The audit checklist is in `docs/RESEARCH_AUDIT.md`; entries are not to be described as fully verified until each title, author list, year and DOI has been matched to publisher/Crossref metadata.
 - The site is an educational resource hub, not an official university learning-management system.
 
 ## Copyright and reuse
