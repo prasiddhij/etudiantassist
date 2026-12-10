@@ -148,7 +148,7 @@ document.getElementById("theme").onclick=()=>{const dark=document.documentElemen
 document.documentElement.dataset.theme="dark";document.getElementById("theme").textContent="☀";
 document.getElementById("menu").onclick=()=>document.getElementById("navlinks").classList.toggle("open");document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navlinks").classList.remove("open")));
 document.getElementById("year").textContent=new Date().getFullYear();
-document.querySelector(".footer .footrow").innerHTML="<span>© "+new Date().getFullYear()+" Prasiddhi B. All rights reserved.</span><span>etudiantassist · Learn · Build · Investigate</span>";
+document.querySelector(".footer .footrow").innerHTML="<span>© "+new Date().getFullYear()+" Prasiddhi B. All rights reserved in original materials, subject to third-party rights and applicable law.</span><span><a href=\"copyright.html\">Copyright Policy</a> · <a href=\"terms.html\">Terms of Use</a> · etudiantassist · Learn · Build · Investigate</span>";
 renderAll();
 </script>
 </body></html>
