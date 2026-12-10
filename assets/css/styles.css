@@ -41,3 +41,6 @@ html[data-theme="dark"] .btn.ghost,html[data-theme="dark"] .bookmark,html[data-t
 html[data-theme="dark"] .tag{background:#24384c!important;color:#b8d8e8!important}
 html[data-theme="dark"] .empty{border-color:#34445d!important;color:#aebbd0!important}
 html[data-theme="dark"] .footer{border-color:#2a3950!important;color:#a6b5ca!important}
+
+/* WCAG AA: keep primary-action text dark on the light blue dark-theme accent. */
+[data-theme="dark"] .btn:not(.secondary):not(.ghost){color:#101827}
