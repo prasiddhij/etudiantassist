@@ -12,8 +12,6 @@ The site is organised around three activities: **Learn** with study materials, *
 
 ## Application preview
 
-![Screenshot of the etudiantassist engineering student workspace](assets/screenshots/etudiantassist-preview.jpg)
-
 **[Open the live application](https://prasiddhij.github.io/etudiantassist/)** to explore the study library, project laboratory and active-recall learning interface.
 
 ## System architecture
@@ -116,8 +114,6 @@ etudiantassist/
 ├── assets/
 │   ├── css/ (shared styles and learning-lab styles)
 │   ├── js/ (catalogue data, homepage logic, learning-lab logic)
-│   └── screenshots/
-│       └── etudiantassist-preview.jpg
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   ├── RESEARCH_AUDIT.md
