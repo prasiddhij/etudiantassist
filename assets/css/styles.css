@@ -66,3 +66,20 @@ html[data-theme="dark"] .footer{border-color:#2a3950!important;color:#a6b5ca!imp
 .header .brand-name{display:none!important}
 .header .brand-text-only{color:var(--ink)}
 .header .brand-text-only::first-letter{color:var(--ink)}
+
+
+/* Final hard override: no logo artwork anywhere in the navigation header */
+header.header img,header.header svg,header.header picture,header.header canvas,
+header.header .mark,header.header .brand-mark,header.header [class*="logo"],
+header.header [class*="icon"]:not(button),header.header .brand::before,
+header.header .brand::after {
+  display:none!important; visibility:hidden!important; content:none!important;
+  background-image:none!important; mask-image:none!important;
+}
+header.header .brand {
+  background:none!important; background-image:none!important;
+  padding-left:0!important; margin-left:0!important;
+}
+header.header .brand img,header.header .brand svg,header.header .brand span.mark {
+  display:none!important;
+}
