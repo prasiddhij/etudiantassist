@@ -14,7 +14,7 @@
 <a class="skip-link" href="#main">Skip to learning activity</a>
 <header class="header"><div class="container nav">
 <a class="brand brand-text-only" href="index.html">etudiantassist</a>
-<nav class="links" aria-label="Main navigation"><a href="index.html">Home</a><a href="index.html#study">Study materials</a><a href="index.html#projects">Projects</a><a href="index.html#research">Research</a><a class="active" href="learn.html" aria-current="page">Learning lab</a><a href="workspace.html">Workspace</a></nav>
+<nav class="links" aria-label="Main navigation"><a href="index.html">Home</a><a href="index.html#study">Study materials</a><a href="index.html#projects">Projects</a><a href="index.html#research">Research</a><a class="active" href="learn.html" aria-current="page">Learning lab</a><a href="workspace.html">Workspace</a></nav><div class="navright"><button class="iconbtn" id="theme" type="button" aria-label="Switch colour theme">☾</button></div>
 </div></header>
 <main id="main" class="container learning-main">
 <p class="eyebrow">Active recall · Short practice</p>
@@ -34,5 +34,6 @@
 </section>
 <p class="small learning-note">Progress is kept only in this browser session. This practice activity is a learning aid, not a graded assessment.</p>
 </main>
+<script>const themeKey="etudiantassist-theme";const root=document.documentElement;const saved=localStorage.getItem(themeKey);root.dataset.theme=saved==="light"?"light":"dark";const themeButton=document.getElementById("theme");function syncThemeButton(){themeButton.textContent=root.dataset.theme==="dark"?"☀":"☾";themeButton.setAttribute("aria-label",root.dataset.theme==="dark"?"Switch to light mode":"Switch to dark mode")}syncThemeButton();themeButton.addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";localStorage.setItem(themeKey,root.dataset.theme);syncThemeButton()});</script>
 <script type="module" src="assets/js/learning.js"></script>
 </body></html>
