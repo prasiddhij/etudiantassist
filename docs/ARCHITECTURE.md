@@ -7,6 +7,7 @@ The site is a static, browser-rendered application. The homepage now separates s
 - `assets/js/data.js`: resource, project and research catalogues.
 - `assets/js/app.js`: homepage rendering and browser interactions.
 - `learn.html` and `assets/js/learning.js`: accessible active-recall practice.
+- `workspace.html`, `assets/css/workspace.css` and `assets/js/workspace.js`: academic planning, analytics, engineering calculators, interactive experiments, examination practice, research notes, project studio, knowledge graph and career exploration. The workspace reuses the shared catalogue from `assets/js/data.js`.
 
 ## Backend and database evolution
 Do not add a production database until accounts, cross-device synchronisation, user-generated content or admin publishing are required. At that point introduce a versioned API boundary and a managed relational database (PostgreSQL is the default recommendation).
@@ -28,3 +29,7 @@ Migration sequence:
 
 ## Security and operations
 Use HTTPS, restrictive CORS, secure session handling, least-privilege database credentials, environment-based secrets, input validation, output encoding and dependency updates. Never commit API keys or production credentials. The static frontend must remain usable if the API is unavailable.
+
+
+## Engineering workspace boundary
+The workspace is deliberately static-first. Planner entries, practice results, literature notes, selected project milestones and skill reflections are stored in the current browser using localStorage. There is no authentication, cross-device sync, server-side persistence or AI inference. Citation generation formats user-entered metadata only; it does not verify DOI records. The research catalogue remains subject to the item-by-item audit described in `RESEARCH_AUDIT.md`.
