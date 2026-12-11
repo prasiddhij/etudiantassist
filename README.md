@@ -8,7 +8,7 @@
 
 The live site is published through GitHub Pages. If a deployment has just been updated, allow the Pages build to finish and refresh the site.
 
-The site is organised around three activities: **Learn** with study materials, **Build** with project guides, and **Investigate** with research references.
+
 
 ## Application preview
 
