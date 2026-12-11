@@ -84,7 +84,7 @@ function numberParse(id){const raw=$("#"+id).value.trim();if(!raw)return null;co
 document.addEventListener("click",e=>{
 const nav=e.target.closest("[data-view]");if(nav){go(nav.dataset.view);return}
 const goBtn=e.target.closest("[data-go]");if(goBtn){go(goBtn.dataset.go);return}
-if(e.target.id==="startQuiz"){startQuiz();return}if(e.target.id==="quizSubmit"){submitAnswer();return}
+if(e.target.id==="startQuiz"){startQuiz();return}if(e.target.id==="quizSubmit"){submitAnswer();return}if(e.target.id==="copyCitation"){const c=e.target.dataset.citation;if(!c){toast("Draft a citation first.");return}navigator.clipboard?.writeText(c).then(()=>toast("Citation copied")).catch(()=>toast(c));return}
 const taskDel=e.target.closest("[data-delete-task]");if(taskDel){state.tasks=state.tasks.filter(t=>t.id!==taskDel.dataset.deleteTask);save();go("planner");return}
 if(e.target.closest("[data-clear-completed]")){state.tasks=state.tasks.filter(t=>!t.done);save();go("planner");return}
 if(e.target.closest("[data-export-tasks]")){const rows=[["task","subject","due","priority","completed"],...state.tasks.map(t=>[t.title,t.subject,t.due,t.priority,t.done])];const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");download("etudiantassist-study-plan.csv",csv,"text/csv");return}
@@ -92,7 +92,7 @@ if(e.target.closest("[data-clear-attempts]")){state.attempts=[];save();go("analy
 const delNote=e.target.closest("[data-delete-note]");if(delNote){state.notes=state.notes.filter(n=>n.id!==delNote.dataset.deleteNote);save();go("research");return}
 const project=e.target.closest("[data-project]");if(project){renderProjectDetail(project.dataset.project);return}
 const node=e.target.closest("[data-node]");if(node){const n=nodes[Number(node.dataset.node)];$("#nodeDetail").innerHTML='<strong>'+escapeHTML(n[0])+'</strong><p>'+escapeHTML(n[1])+'</p><b>Related concepts</b><ul>'+n[2].map(x=>'<li>'+escapeHTML(x)+'</li>').join("")+'</ul>';return}
-const role=e.target.closest("[data-role]");if(role){const r=roles[Number(role.dataset.role)],i=Number(role.dataset.role);$("#careerDetail").innerHTML='<h3>'+escapeHTML(r.name)+'</h3><p>'+escapeHTML(r.path)+'</p><div class="ws-list">'+r.skills.map(s=>'<label class="ws-list-item"><input type="checkbox" data-skill="'+escapeHTML(s)+'" '+(state.skills["career:"+r.name]||[]).includes(s)?"checked":"")+'> <span class="ws-item-copy"><strong>'+escapeHTML(s)+'</strong></span></label>').join("")+'</div><p class="ws-muted">Mark areas you have begun studying, not skills you claim to have mastered.</p>';return}
+const role=e.target.closest("[data-role]");if(role){const r=roles[Number(role.dataset.role)],i=Number(role.dataset.role);$("#careerDetail").innerHTML='<h3>'+escapeHTML(r.name)+'</h3><p>'+escapeHTML(r.path)+'</p><div class="ws-list">'+r.skills.map(s=>'<label class="ws-list-item"><input type="checkbox" data-skill="'+escapeHTML(s)+'" '+((state.skills["career:"+r.name]||[]).includes(s)?"checked":"")+'> <span class="ws-item-copy"><strong>'+escapeHTML(s)+'</strong></span></label>').join("")+'</div><p class="ws-muted">Mark areas you have begun studying, not skills you claim to have mastered.</p>';return}
 if(e.target.id==="downloadBrief"){if(!activeProject)return;const p=activeProject;const md="# "+p.title+"\n\n"+p.summary+"\n\n## Domain and difficulty\n"+p.domain+" · "+p.difficulty+"\n\n## Technology stack\n"+p.stack.join(", ")+"\n\n## Milestones\n"+p.milestones.map((m,i)=>"- [ ] "+m).join("\n")+"\n\n## Common pitfalls\n"+p.pitfalls.map(m=>"- "+m).join("\n");download("project-brief-"+p.id+".md",md,"text/markdown");return}
 });
 document.addEventListener("change",e=>{
@@ -120,7 +120,7 @@ if(e.target.id==="litForm"){state.notes.push({id:Date.now().toString(36),source:
 function updateGate(){const type=$("#gateType").value,a=Number($("#gateA").value),b=Number($("#gateB").value),out=type==="NOT"?1-a:gates[type](a,b);$("#gateResult").textContent=type==="NOT"?"NOT "+a+" = "+out:" "+type+"("+a+", "+b+") = "+out}
 function updateBinary(){const raw=$("#binaryInput").value.trim();$("#binaryResult").textContent=/^[01]+$/.test(raw)?"Binary "+raw+" = "+parseInt(raw,2)+" in decimal.":"Enter binary digits only (0 and 1)."}
 function download(name,body,type){const url=URL.createObjectURL(new Blob([body],{type})),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
-$("#copyCitation").addEventListener("click",()=>{const c=$("#copyCitation").dataset.citation;if(!c){toast("Draft a citation first.");return}navigator.clipboard?.writeText(c).then(()=>toast("Citation copied")).catch(()=>toast(c))});
+
 $("#sidebarToggle").addEventListener("click",()=>$("#workspaceSidebar").classList.toggle("open"));
 $("#workspaceTheme").addEventListener("click",()=>{state.theme=state.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=state.theme;save()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#workspaceSidebar").classList.remove("open")});
