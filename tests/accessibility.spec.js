@@ -45,3 +45,21 @@ test("workspace examination centre provides immediate quiz feedback", async ({ p
   await page.getByRole("button", { name: "Check answer" }).click();
   await expect(page.locator("#quizFeedback")).toBeVisible();
 });
+
+test("workspace quadratic solver returns both real roots", async ({ page }) => {
+  await page.goto("http://127.0.0.1:4173/workspace.html");
+  await page.getByRole("button", { name: /calculators/i }).click();
+  await page.locator("#quadA").fill("1");
+  await page.locator("#quadB").fill("-5");
+  await page.locator("#quadC").fill("6");
+  await page.getByRole("button", { name: "Solve equation" }).click();
+  await expect(page.locator("#quadResult")).toContainText("x₁ = 3");
+  await expect(page.locator("#quadResult")).toContainText("x₂ = 2");
+});
+
+test("project studio creates an editable Mermaid architecture starter", async ({ page }) => {
+  await page.goto("http://127.0.0.1:4173/workspace.html");
+  await page.getByRole("button", { name: /project studio/i }).click();
+  await page.getByRole("button", { name: "Generate Mermaid diagram" }).click();
+  await expect(page.locator("#diagramOutput")).toHaveValue(/flowchart TD/);
+});
