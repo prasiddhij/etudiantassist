@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An integrated engineering workspace for academic planning, interactive learning, examinations, research and project development.">
+<meta name="theme-color" content="#0b1220">
+<title>Engineering Workspace — etudiantassist</title>
+<link rel="stylesheet" href="assets/css/styles.css?v=workspace-20261211">
+<link rel="stylesheet" href="assets/css/workspace.css?v=workspace-20261211">
+</head>
+<body>
+<a class="ws-skip" href="#workspaceMain">Skip to workspace</a>
+<div class="ws-layout">
+<aside class="ws-sidebar" id="workspaceSidebar">
+<a class="ws-brand" href="index.html">etudiantassist <span>WORKSPACE</span></a>
+<p class="ws-nav-label">YOUR WORKSPACE</p>
+<nav class="ws-nav" aria-label="Workspace navigation">
+<button class="active" data-view="dashboard"><span>⌂</span> Overview</button>
+<button data-view="planner"><span>▦</span> Academic planner</button>
+<button data-view="analytics"><span>◫</span> Academic analytics</button>
+<button data-view="calculators"><span>∑</span> Calculators</button>
+<p class="ws-nav-label">LEARN & EXPLORE</p>
+<button data-view="laboratory"><span>⌘</span> Interactive laboratory</button>
+<button data-view="examinations"><span>✓</span> Examination centre</button>
+<button data-view="research"><span>⌕</span> Research hub</button>
+<button data-view="projects"><span>⚒</span> Project studio</button>
+<button data-view="knowledge"><span>◇</span> Knowledge graph</button>
+<button data-view="careers"><span>↗</span> Career navigator</button>
+</nav>
+<div class="ws-sidebar-bottom"><a href="index.html">← Main resource library</a><a href="learn.html">Active-recall learning lab ↗</a><p>Local workspace · Your entries stay in this browser</p></div>
+</aside>
+<main class="ws-main" id="workspaceMain">
+<header class="ws-topbar"><button id="sidebarToggle" class="ws-mobile-menu" aria-label="Toggle workspace navigation">☰</button><div><p class="ws-eyebrow">ETUDIANTASSIST / ENGINEERING</p><h1 id="viewTitle">Academic overview</h1></div><div class="ws-top-actions"><span class="ws-local-pill"><i></i> Local workspace</span><button id="workspaceTheme" class="ws-theme" aria-label="Toggle colour theme">◐</button></div></header>
+<div id="workspaceContent" class="ws-content" tabindex="-1"></div>
+<footer class="ws-footer">etudiantassist · Learn with structure. Build with intention. Investigate independently.</footer>
+</main>
+</div>
+<div id="wsToast" class="ws-toast" role="status" aria-live="polite"></div>
+<script type="module" src="assets/js/workspace.js?v=workspace-20261211"></script>
+</body></html>
