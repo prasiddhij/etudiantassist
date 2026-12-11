@@ -17,7 +17,7 @@ document.getElementById("closeModal").onclick=()=>document.getElementById("modal
 ["researchSearch","researchDomain"].forEach(id=>document.getElementById(id).addEventListener("input",renderResearch));
 document.getElementById("globalSearch").addEventListener("submit",e=>{e.preventDefault();const q=document.getElementById("query").value.trim();if(!q)return;document.getElementById("studySearch").value=q;document.getElementById("projectSearch").value=q;document.getElementById("researchSearch").value=q;renderAll();document.querySelector("#study").scrollIntoView();});
 document.getElementById("theme").onclick=()=>{const dark=document.documentElement.dataset.theme!=="dark";document.documentElement.dataset.theme=dark?"dark":"light";localStorage.setItem("etudiantassist-theme",dark?"dark":"light");document.getElementById("theme").textContent=dark?"☀":"☾"};
-document.documentElement.dataset.theme="dark";document.getElementById("theme").textContent="☀";
+document.documentElement.dataset.theme=localStorage.getItem("etudiantassist-theme")==="light"?"light":"dark";document.getElementById("theme").textContent=document.documentElement.dataset.theme==="dark"?"☀":"☾";
 document.getElementById("menu").onclick=()=>document.getElementById("navlinks").classList.toggle("open");document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navlinks").classList.remove("open")));
 document.getElementById("year").textContent=new Date().getFullYear();
 document.querySelector(".footer .footrow").innerHTML="<span>© "+new Date().getFullYear()+" Prasiddhi B. All rights reserved in original materials, subject to third-party rights and applicable law.</span><span>etudiantassist · Learn · Build · Investigate</span>";
