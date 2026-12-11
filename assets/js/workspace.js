@@ -126,4 +126,4 @@ $("#sidebarToggle").addEventListener("click",()=>$("#workspaceSidebar").classLis
 $("#workspaceTheme").addEventListener("click",()=>{state.theme=state.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=state.theme;save()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#workspaceSidebar").classList.remove("open")});
 document.addEventListener("input",e=>{if(e.target.id==="binaryInput")updateBinary()});
-document.documentElement.dataset.theme=state.theme;go(titles[state.lastView]?state.lastView:"dashboard");updateGate();updateBinary();
+document.documentElement.dataset.theme=state.theme;const viewFromHash=()=>{const key=location.hash.slice(1);if(titles[key])go(key);};go(titles[state.lastView]?state.lastView:"dashboard");viewFromHash();window.addEventListener("hashchange",viewFromHash);updateGate();updateBinary();
