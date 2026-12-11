@@ -27,6 +27,11 @@ flowchart TD
     L --> LS[assets/js/learning.js]
     LS --> DATA
     LS --> STORE
+    V --> W[workspace.html]
+    W --> WC[assets/css/workspace.css]
+    W --> WJ[assets/js/workspace.js]
+    WJ --> DATA
+    WJ --> STORE
     DATA --> R[Study resources]
     DATA --> P[Project guides]
     DATA --> Q[Research catalogue]
@@ -39,6 +44,22 @@ flowchart TD
 - **Client-side persistence:** bookmarks, theme preference and milestone progress use browser localStorage; they are local to the current browser and are not account-synchronised.
 - **Learning interaction:** the learning page provides active-recall practice without requiring a backend.
 - **Evolution boundary:** the architecture document describes when an API and PostgreSQL become justified. They are a future design, not part of the current deployment.
+
+
+## Integrated engineering workspace
+
+The new [Engineering Workspace](https://prasiddhij.github.io/etudiantassist/workspace.html) adds a connected set of static, browser-based tools:
+
+- Academic overview, study planner with due dates and priorities, completion tracking and CSV export.
+- Academic analytics for locally recorded formative practice sessions.
+- SGPA/CGPA average, credit-weighted average, Ohm's law, number-base and metric-length calculators.
+- Interactive logic-gate simulator, binary place-value explorer and bubble-sort trace.
+- Topic-filtered examination practice with immediate explanations and local session history.
+- IEEE and APA citation drafting, scholarly discovery links and private literature-review notes.
+- Project roadmap studio with persistent milestone checklists and Markdown project-brief export.
+- Curated engineering concept graph and exploratory technical career skill maps.
+
+The workspace reuses the existing catalogue data and does not replace the original resource library, study PDFs, project guides, bookmarks or learning lab. User-created planner entries, quiz records, literature notes and skill checklists are stored in browser localStorage on the current device only. No backend or AI service is implied. Citation output is a draft and must be checked against publisher metadata before academic submission.
 
 ## Engineering contribution
 
@@ -111,9 +132,10 @@ You can also use the VS Code **Live Server** extension and open the local addres
 etudiantassist/
 ├── index.html
 ├── learn.html
+├── workspace.html
 ├── assets/
-│   ├── css/ (shared styles and learning-lab styles)
-│   ├── js/ (catalogue data, homepage logic, learning-lab logic)
+│   ├── css/ (shared styles, learning-lab and workspace styles)
+│   ├── js/ (catalogue data, homepage, learning-lab and workspace logic)
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   ├── RESEARCH_AUDIT.md
