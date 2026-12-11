@@ -7,11 +7,11 @@ A separate static-first workspace at `workspace.html`, linked from the existing 
 - **Academic overview:** local task and practice summaries, quick SGPA calculator and shortcuts.
 - **Academic planner:** subject tasks, target dates, priorities, completion state and CSV export.
 - **Academic analytics:** descriptive practice-session history and mean score.
-- **Calculators:** equal/credit-weighted SGPA average, Ohm's law, base conversion and metric length conversion.
+- **Calculators:** equal/credit-weighted SGPA average, Ohm's law, quadratic equation roots, base conversion and metric length conversion.
 - **Interactive laboratory:** logic gate simulator, binary place-value conversion and bubble-sort trace.
 - **Examination centre:** topic-filtered practice quizzes with immediate explanations and local session history.
 - **Research hub:** IEEE/APA citation drafting, scholarly search links and local literature review notes.
-- **Project studio:** existing project catalogue, persistent milestone tracking and Markdown project brief export.
+- **Project studio:** existing project catalogue, project idea finder, persistent milestone tracking, Mermaid architecture starter and Markdown project brief export.
 - **Knowledge graph:** curated subject connections and example learning pathways.
 - **Career navigator:** technical role pathways and private skill-reflection checklists.
 
