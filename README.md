@@ -160,3 +160,7 @@ The [Engineering Workspace](https://prasiddhij.github.io/etudiantassist/workspac
 - Engineering knowledge graph and technical career navigator.
 
 Planner entries, practice history, notes, saved projects, skill progress and theme preference are stored in browser localStorage on the current device and are not account-synchronised. The original resources, subject guides, bookmarks and learning lab remain part of the site. Light and dark themes are supported.
+
+## Attribution
+
+Created by **Prasiddhi B**.
