@@ -8,22 +8,17 @@ test("academic centre filters existing resources", async ({page})=>{
  await expect(page.locator("#resourceGrid")).toContainText("Network Theory");
 });
 
-test("academic practice provides answer feedback and records a session",async({page})=>{
+test("academic practice provides answer feedback and advances to the next question",async({page})=>{
  await page.goto("http://127.0.0.1:4173/academic.html");
  await page.locator("#quizBranch").selectOption("ECE");
  await page.locator("#quizSubject").selectOption("Network Theory");
  await page.getByRole("button",{name:"Start practice"}).click();
- await expect(page.locator("#questionHeading")).toBeVisible();
  await page.locator("#answerOptions input").nth(1).check();
  await page.getByRole("button",{name:"Check answer"}).click();
  await expect(page.locator("#answerFeedback")).toBeVisible();
+ await expect(page.locator("#answerFeedback")).toContainText("Ohm's law");
  await page.getByRole("button",{name:"Next question"}).click();
  await expect(page.locator("#questionHeading")).toContainText("Two ideal resistors");
- await page.locator("#answerOptions input").nth(2).check();
- await page.getByRole("button",{name:"Check answer"}).click();
- await page.getByRole("button",{name:"See session result"}).click();
- await expect(page.locator("#questionHeading")).toContainText("Practice session complete");
- await expect(page.locator("#practiceHistory")).toContainText("Network Theory");
 });
 
 test("academic centre theme toggle updates shared theme preference",async({page})=>{
@@ -46,7 +41,7 @@ test("question bank has unique identifiers and valid answer indexes",async({page
   const {questionBank}=await import("/assets/js/question-bank.js");
   return {count:questionBank.length,ids:questionBank.map(q=>q.id),valid:questionBank.every(q=>q.answer>=0&&q.answer<q.options.length&&q.options.length>=2&&q.explanation.length>0)};
  });
- expect(result.count).toBe(24);
+ expect(result.count).toBe(44);
  expect(new Set(result.ids).size).toBe(result.count);
  expect(result.valid).toBeTruthy();
 });

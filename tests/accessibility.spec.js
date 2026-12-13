@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-for (const pagePath of ["/index.html", "/learn.html", "/workspace.html", "/academic.html"]) {
+for (const pagePath of ["/index.html", "/learn.html", "/workspace.html", "/academic.html", "/engineering-lab.html", "/research-centre.html", "/project-studio.html"]) {
   test(`WCAG scan: ${pagePath}`, async ({ page }) => {
     await page.goto(`http://127.0.0.1:4173${pagePath}`);
     const results = await new AxeBuilder({ page }).withTags([

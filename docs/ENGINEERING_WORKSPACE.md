@@ -28,3 +28,11 @@ npx playwright install --with-deps chromium
 npm run test:a11y
 ```
 The workspace should be tested on desktop and mobile, with keyboard-only navigation and both colour themes.
+
+
+## Roadmap extensions
+The separate [Academic Centre](../academic.html) provides a filtered view of the 12 existing PDFs and shares a 44-question formative bank with the Workspace examination centre. The separate [Engineering Laboratory](../engineering-lab.html) adds matrix operations, root approximation, Simpson integration, ideal resistor networks, planar force and moment calculations, optical-fibre acceptance calculations and stack/queue simulation.
+
+The [Research Centre](../research-centre.html) distinguishes pending DOI-backed records from discovery entries, stores local metadata review declarations and exports literature matrices. The [Project Studio](../project-studio.html) provides ten detailed project guides and reuses the original project milestone storage. The workspace overview provides a versioned JSON export and non-destructive merge import for local data.
+
+Practice analytics combines Academic Centre and Workspace sessions. All personal records remain in browser localStorage and are not account-synchronised. The research catalogue is not independently verified; local review status is explicitly user-recorded.
