@@ -106,4 +106,5 @@ $("nextQuestion").addEventListener("click",()=>{
  if($("nextQuestion").dataset.restart==="true"){startPractice();return}
  if(session.position<session.questions.length-1){session.position++;renderQuestion()}else finishSession();
 });
-$("questionCount").textContent=questionBank.length;\nthemeInit();updateSubjects();renderResources();renderHistory();
+$("questionCount").textContent=questionBank.length;
+themeInit();updateSubjects();renderResources();renderHistory();
