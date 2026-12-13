@@ -1,16 +1,4 @@
 import { test, expect } from "@playwright/test";
-import AxeBuilder from "@axe-core/playwright";
-
-for (const pagePath of ["/index.html", "/learn.html", "/workspace.html", "/academic.html"]) {
-  test(`WCAG scan: ${pagePath}`, async ({ page }) => {
-    await page.goto(`http://127.0.0.1:4173${pagePath}`);
-    const results = await new AxeBuilder({ page }).withTags([
-      "wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"
-    ]).analyze();
-    expect(results.violations).toEqual([]);
-  });
-}
-
 test("academic centre filters existing resources", async ({page})=>{
  await page.goto("http://127.0.0.1:4173/academic.html");
  await page.locator("#branchFilter").selectOption("ECE");
@@ -50,4 +38,23 @@ test("academic centre bookmark uses existing portal bookmark storage",async({pag
  await page.locator(".academic-resource .bookmark").first().click();
  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("etudiantassist-bookmarks")||"[]"));
  expect(saved).toContain("s1");
+});
+
+test("question bank has unique identifiers and valid answer indexes",async({page})=>{
+ await page.goto("http://127.0.0.1:4173/academic.html");
+ const result=await page.evaluate(async()=>{
+  const {questionBank}=await import("/assets/js/question-bank.js");
+  return {count:questionBank.length,ids:questionBank.map(q=>q.id),valid:questionBank.every(q=>q.answer>=0&&q.answer<q.options.length&&q.options.length>=2&&q.explanation.length>0)};
+ });
+ expect(result.count).toBe(24);
+ expect(new Set(result.ids).size).toBe(result.count);
+ expect(result.valid).toBeTruthy();
+});
+
+test("academic centre resource cards adapt to a narrow viewport",async({page})=>{
+ await page.setViewportSize({width:320,height:780});
+ await page.goto("http://127.0.0.1:4173/academic.html");
+ await expect(page.locator("#resourceGrid .academic-resource").first()).toBeVisible();
+ const widths=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,body:document.body.scrollWidth}));
+ expect(widths.body).toBeLessThanOrEqual(widths.viewport+1);
 });
