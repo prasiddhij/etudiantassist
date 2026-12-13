@@ -20,6 +20,18 @@ test("numerical methods and Simpson integration return documented approximations
  await expect(page.locator("#integralResult")).toContainText("0.333333");
 });
 
+test("Regula Falsi and iterative linear-system solvers converge on reference examples",async({page})=>{
+ await page.goto("http://127.0.0.1:4173/engineering-lab.html");
+ await page.getByRole("button",{name:"Regula Falsi"}).click();
+ await expect(page.locator("#rootResult")).toContainText("1.414213");
+ await page.getByRole("button",{name:"Solve system"}).click();
+ await expect(page.locator("#linearSystemResult")).toContainText("Converged");
+ await expect(page.locator("#linearSystemResult")).toContainText("[1, 2, -1]");
+ await page.locator("#linearMethod").selectOption("jacobi");
+ await page.getByRole("button",{name:"Solve system"}).click();
+ await expect(page.locator("#linearSystemResult")).toContainText("Converged");
+});
+
 test("circuit, mechanics and optics tools calculate within stated assumptions",async({page})=>{
  await page.goto("http://127.0.0.1:4173/engineering-lab.html");
  await page.getByRole("button",{name:"Calculate network"}).click();
