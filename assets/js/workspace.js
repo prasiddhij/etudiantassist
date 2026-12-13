@@ -124,20 +124,35 @@ document.addEventListener("change",async e=>{
  if(e.target.id!=="workspaceImportFile")return;
  const file=e.target.files?.[0];if(!file)return;
  try{
+  if(file.size>2*1024*1024)throw new Error("Backup exceeds the 2 MB import limit.");
   const backup=JSON.parse(await file.text());
-  if(backup.format!=="etudiantassist-local-backup"||backup.version!==1||!backup.workspace||typeof backup.workspace!=="object")throw new Error("Unsupported backup format.");
-  const merge=(a,b,key)=>{const out=[...(Array.isArray(a)?a:[])];const seen=new Set(out.map(x=>key?String(x?.[key]):JSON.stringify(x)));for(const item of Array.isArray(b)?b:[]){const id=key?String(item?.[key]):JSON.stringify(item);if(!seen.has(id)){seen.add(id);out.push(item)}}return out};
-  for(const key of ["tasks","attempts","notes","savedProjects"])state[key]=merge(state[key],backup.workspace[key],key==="tasks"?"id":key==="notes"?"id":null);
-  state.skills=state.skills||{};
-  for(const [key,items] of Object.entries(backup.workspace.skills||{})){const current=state.skills[key];state.skills[key]=Array.isArray(items)?[...new Set([...(Array.isArray(current)?current:[]),...items])]:items}
-  if(backup.workspace.theme==="light"||backup.workspace.theme==="dark")state.theme=backup.workspace.theme;
+  const plainObject=value=>value!==null&&typeof value==="object"&&!Array.isArray(value)&&(Object.getPrototypeOf(value)===Object.prototype||Object.getPrototypeOf(value)===null);
+  if(!plainObject(backup)||backup.format!=="etudiantassist-local-backup"||backup.version!==1||!plainObject(backup.workspace))throw new Error("Unsupported backup format.");
+  const safeArray=(value,name,max=500)=>{if(value===undefined)return [];if(!Array.isArray(value)||value.length>max||value.some(item=>!plainObject(item)))throw new Error("Invalid "+name+" data.");return value};
+  const safeStringArray=(value,name,max=1000)=>{if(value===undefined)return [];if(!Array.isArray(value)||value.length>max||value.some(item=>typeof item!=="string"||item.length>300))throw new Error("Invalid "+name+" data.");return value};
+  const ws=backup.workspace;
+  const importedTasks=safeArray(ws.tasks,"task",500),importedAttempts=safeArray(ws.attempts,"attempt",500),importedNotes=safeArray(ws.notes,"note",500),importedProjects=safeArray(ws.savedProjects,"saved project",500);
+  if(ws.skills!==undefined&&!plainObject(ws.skills))throw new Error("Invalid skills data.");
+  const importedSkills=ws.skills||{};
+  for(const [key,items] of Object.entries(importedSkills)){if(["__proto__","prototype","constructor"].includes(key)||!Array.isArray(items)||items.length>500||items.some(item=>!(typeof item==="string"||Number.isSafeInteger(item))||String(item).length>300))throw new Error("Invalid skill progress data.");}
+  const importedBookmarks=safeStringArray(backup.bookmarks,"bookmark",2000);
+  const importedAcademic=safeArray(backup.academicAttempts,"academic history",500);
+  const importedLiterature=safeArray(backup.literatureMatrix,"literature matrix",500);
+  if(backup.researchReviews!==undefined&&!plainObject(backup.researchReviews))throw new Error("Invalid research review data.");
+  const merge=(a,b,key)=>{const out=[...(Array.isArray(a)?a:[])];const seen=new Set(out.map(x=>key?String(x?.[key]):JSON.stringify(x)));for(const item of b){const id=key?String(item?.[key]):JSON.stringify(item);if(!seen.has(id)){seen.add(id);out.push(item)}}return out};
+  for(const [key,items] of Object.entries({tasks:importedTasks,attempts:importedAttempts,notes:importedNotes,savedProjects:importedProjects}))state[key]=merge(state[key],items,key==="tasks"||key==="notes"?"id":null).slice(-500);
+  state.skills=plainObject(state.skills)?state.skills:{};
+  for(const [key,items] of Object.entries(importedSkills)){const current=Array.isArray(state.skills[key])?state.skills[key]:[];state.skills[key]=[...new Set([...current,...items])];}
+  if(ws.theme==="light"||ws.theme==="dark")state.theme=ws.theme;
   save();
   const readStore=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||"null")??d}catch{return d}};
-  const bookmarks=[...new Set([...readStore("etudiantassist-bookmarks",[]),...(Array.isArray(backup.bookmarks)?backup.bookmarks:[])])];localStorage.setItem("etudiantassist-bookmarks",JSON.stringify(bookmarks));
+  const existingBookmarks=readStore("etudiantassist-bookmarks",[]);
+  const bookmarks=[...new Set([...(Array.isArray(existingBookmarks)?existingBookmarks:[]),...importedBookmarks])];localStorage.setItem("etudiantassist-bookmarks",JSON.stringify(bookmarks));
   if(backup.theme==="light"||backup.theme==="dark")localStorage.setItem("etudiantassist-theme",backup.theme);
-  localStorage.setItem("etudiantassist-academic-attempts",JSON.stringify(merge(readStore("etudiantassist-academic-attempts",[]),backup.academicAttempts,null)));
-  localStorage.setItem("etudiantassist-literature-matrix-v1",JSON.stringify(merge(readStore("etudiantassist-literature-matrix-v1",[]),backup.literatureMatrix,"id")));
-  localStorage.setItem("etudiantassist-research-reviews-v1",JSON.stringify({...((backup.researchReviews&&typeof backup.researchReviews==="object")?backup.researchReviews:{}),...readStore("etudiantassist-research-reviews-v1",{})}));
+  localStorage.setItem("etudiantassist-academic-attempts",JSON.stringify(merge(readStore("etudiantassist-academic-attempts",[]),importedAcademic,null).slice(-500)));
+  localStorage.setItem("etudiantassist-literature-matrix-v1",JSON.stringify(merge(readStore("etudiantassist-literature-matrix-v1",[]),importedLiterature,"id").slice(-500)));
+  const existingReviews=readStore("etudiantassist-research-reviews-v1",{});
+  localStorage.setItem("etudiantassist-research-reviews-v1",JSON.stringify({...backup.researchReviews,...(plainObject(existingReviews)?existingReviews:{})}));
   document.documentElement.dataset.theme=localStorage.getItem("etudiantassist-theme")||state.theme;
   go("dashboard");toast("Backup merged; existing entries retained");
  }catch(err){toast("Backup not imported: "+(err?.message||"invalid file"))}
