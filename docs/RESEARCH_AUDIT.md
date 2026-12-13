@@ -1,8 +1,8 @@
 # Research reference audit
 
-Audit status: **metadata review required before academic citation**.
+Audit status: **metadata review required before academic citation**. No entry is currently labelled verified by this audit.
 
-The catalogue currently mixes DOI-linked publications with broad discovery/search entries. A DOI-shaped URL is not, by itself, proof that the displayed title, author list, year and DOI all describe the same work.
+The catalogue contains 17 unique research records after duplicate identifiers and duplicate DOI records were removed. It mixes DOI-linked publication records with broad discovery/search entries. A DOI-shaped URL is not, by itself, proof that the displayed title, author list, year and DOI all describe the same work.
 
 ## Required verification record
 For every item, confirm the DOI resolves, then compare the Crossref or publisher metadata against title, complete author list, publication year, venue and DOI. For books/reports, use the publisher or institutional catalogue. Record the date checked and the source URL. If a record cannot be matched exactly, mark it as a discovery query rather than a publication citation.

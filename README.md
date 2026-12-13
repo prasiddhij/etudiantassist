@@ -8,23 +8,31 @@ The live site is published through GitHub Pages. If a deployment has just been u
 
 **[Open the live application](https://prasiddhij.github.io/etudiantassist/)** to explore the study library, project laboratory and active-recall learning interface.
 
+## Academic Centre
+
+The [Academic Centre](https://prasiddhij.github.io/etudiantassist/academic.html) adds a dedicated academic entry point with filters for the existing 12 subject PDF resources and 24 authored formative questions across four engineering branches. It records practice history and shares the existing bookmark and theme preferences in the current browser. Practice questions are not official previous-year examination questions.
+
 ## System architecture
 
 ```mermaid
 flowchart TD
     V[Visitor] --> H[index.html]
-    H --> CSS[assets/css/styles.css]
+    V --> A[academic.html]
+    V --> L[learn.html]
+    V --> W[workspace.html]
     H --> APP[assets/js/app.js]
     APP --> DATA[assets/js/data.js]
-    APP --> STORE[Browser localStorage]
-    V --> L[learn.html]
+    A --> AJ[assets/js/academic.js]
+    AJ --> QB[assets/js/question-bank.js]
+    AJ --> DATA
     L --> LS[assets/js/learning.js]
     LS --> DATA
-    LS --> STORE
-    V --> W[workspace.html]
     W --> WC[assets/css/workspace.css]
     W --> WJ[assets/js/workspace.js]
     WJ --> DATA
+    APP --> STORE[Browser localStorage]
+    AJ --> STORE
+    LS --> STORE
     WJ --> STORE
     DATA --> R[Study resources]
     DATA --> P[Project guides]

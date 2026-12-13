@@ -6,6 +6,7 @@ The site is a static, browser-rendered application. The homepage now separates s
 - `assets/css/styles.css`: shared design system and responsive styles.
 - `assets/js/data.js`: resource, project and research catalogues.
 - `assets/js/app.js`: homepage rendering and browser interactions.
+- `academic.html`, `assets/js/academic.js` and `assets/js/question-bank.js`: searchable academic resource centre and topic-based formative practice.
 - `learn.html` and `assets/js/learning.js`: accessible active-recall practice.
 - `workspace.html`, `assets/css/workspace.css` and `assets/js/workspace.js`: academic planning, analytics, engineering calculators, interactive experiments, examination practice, research notes, project studio, knowledge graph and career exploration. The workspace reuses the shared catalogue from `assets/js/data.js`.
 
@@ -33,3 +34,7 @@ Use HTTPS, restrictive CORS, secure session handling, least-privilege database c
 
 ## Engineering workspace boundary
 The workspace is deliberately static-first. Planner entries, practice results, literature notes, selected project milestones and skill reflections are stored in the current browser using localStorage. There is no authentication, cross-device sync, server-side persistence or AI inference. Citation generation formats user-entered metadata only; it does not verify DOI records. The research catalogue remains subject to the item-by-item audit described in `RESEARCH_AUDIT.md`.
+
+
+## Academic Centre
+The Academic Centre is an additive page. It reuses the shared study catalogue, links to the existing subject PDF assets, and imports a separate question bank. Bookmarks reuse the existing `etudiantassist-bookmarks` key; practice history uses `etudiantassist-academic-attempts`. Both remain browser-local. No authentication, backend, AI service or external API is introduced by this feature.
