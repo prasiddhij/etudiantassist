@@ -1,4 +1,5 @@
-import { studyMaterials, projects, papers } from "./data.js";\nimport { questionBank } from "./question-bank.js";
+import { studyMaterials, projects, papers } from "./data.js";
+import { questionBank } from "./question-bank.js";
 const KEY="etudiantassist-workspace-v1";
 const defaults={tasks:[],attempts:[],notes:[],savedProjects:[],skills:{},theme:"dark",lastView:"dashboard"};
 let state;try{state={...defaults,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch{state={...defaults}}
