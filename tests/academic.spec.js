@@ -19,11 +19,12 @@ test("academic practice provides answer feedback and records a session",async({p
  await expect(page.locator("#answerFeedback")).toBeVisible();
  await page.getByRole("button",{name:"Next question"}).click();
  await expect(page.locator("#questionHeading")).toContainText("Two ideal resistors");
- while (await page.locator("#nextQuestion").textContent() !== "See session result") {
+ for (let i=0; i<10 && await page.locator("#nextQuestion").textContent() !== "See session result"; i++) {
   await page.locator("#nextQuestion").click();
   await page.locator("#answerOptions input").first().check();
   await page.getByRole("button",{name:"Check answer"}).click();
  }
+ await expect(page.locator("#nextQuestion")).toHaveText("See session result");
  await page.getByRole("button",{name:"See session result"}).click();
  await expect(page.locator("#questionHeading")).toContainText("Practice session complete");
  await expect(page.locator("#practiceHistory")).toContainText("Network Theory");
