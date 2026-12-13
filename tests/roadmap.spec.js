@@ -98,7 +98,7 @@ test("project studio contains ten detailed guides and preserves milestone progre
  await page.locator("#projectSearch").fill("Structural Beam Analysis");
  await page.getByRole("button",{name:/Structural Beam Analysis Visualiser/}).click();
  await expect(page.locator("#projectDetail")).toContainText("Testing strategy");
- await expect(page.locator("#projectDetail")).toContainText("not structural design software");
+ await expect(page.locator("#projectDetail")).toContainText("Not suitable for real structural design");
  await page.locator("#projectDetail .project-checklist input").first().check();
  await page.reload();
  await page.locator("#projectSearch").fill("Structural Beam Analysis");
