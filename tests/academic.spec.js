@@ -46,7 +46,7 @@ test("question bank has unique identifiers and valid answer indexes",async({page
   const {questionBank}=await import("/assets/js/question-bank.js");
   return {count:questionBank.length,ids:questionBank.map(q=>q.id),valid:questionBank.every(q=>q.answer>=0&&q.answer<q.options.length&&q.options.length>=2&&q.explanation.length>0)};
  });
- expect(result.count).toBe(24);
+ expect(result.count).toBe(44);
  expect(new Set(result.ids).size).toBe(result.count);
  expect(result.valid).toBeTruthy();
 });
