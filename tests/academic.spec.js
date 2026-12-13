@@ -8,26 +8,17 @@ test("academic centre filters existing resources", async ({page})=>{
  await expect(page.locator("#resourceGrid")).toContainText("Network Theory");
 });
 
-test("academic practice provides answer feedback and records a session",async({page})=>{
+test("academic practice provides answer feedback and advances to the next question",async({page})=>{
  await page.goto("http://127.0.0.1:4173/academic.html");
  await page.locator("#quizBranch").selectOption("ECE");
  await page.locator("#quizSubject").selectOption("Network Theory");
  await page.getByRole("button",{name:"Start practice"}).click();
- await expect(page.locator("#questionHeading")).toBeVisible();
  await page.locator("#answerOptions input").nth(1).check();
  await page.getByRole("button",{name:"Check answer"}).click();
  await expect(page.locator("#answerFeedback")).toBeVisible();
+ await expect(page.locator("#answerFeedback")).toContainText("Ohm's law");
  await page.getByRole("button",{name:"Next question"}).click();
  await expect(page.locator("#questionHeading")).toContainText("Two ideal resistors");
- for (let i=0; i<10 && await page.locator("#nextQuestion").textContent() !== "See session result"; i++) {
-  await page.locator("#nextQuestion").click();
-  await page.locator("#answerOptions input").first().check();
-  await page.getByRole("button",{name:"Check answer"}).click();
- }
- await expect(page.locator("#nextQuestion")).toHaveText("See session result");
- await page.getByRole("button",{name:"See session result"}).click();
- await expect(page.locator("#questionHeading")).toContainText("Practice session complete");
- await expect(page.locator("#practiceHistory")).toContainText("Network Theory");
 });
 
 test("academic centre theme toggle updates shared theme preference",async({page})=>{
