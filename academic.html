@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore engineering study resources, subject guides and formative practice in the etudiantassist Academic Centre.">
+<meta name="theme-color" content="#101827">
+<title>Academic Centre — etudiantassist</title>
+<link rel="stylesheet" href="assets/css/styles.css?v=20261211-homepage-refresh-2">
+<link rel="stylesheet" href="assets/css/academic.css?v=academic-centre-1">
+</head>
+<body>
+<header class="header"><div class="container nav">
+<a class="brand brand-text-only" href="index.html">etudiantassist</a>
+<nav class="links" aria-label="Main navigation">
+<a href="index.html">Home</a><a class="active" href="academic.html" aria-current="page">Academic Centre</a><a href="learn.html">Learning Lab</a><a href="index.html#projects">Projects</a><a href="index.html#research">Research</a><a href="workspace.html">Workspace</a>
+</nav>
+<div class="navright"><button class="iconbtn" id="themeToggle" type="button" aria-label="Switch colour theme">☀</button></div>
+</div></header>
+<main>
+<section class="academic-hero"><div class="container academic-hero-grid">
+<div><p class="eyebrow">ACADEMIC CENTRE / ENGINEERING</p><h1>Build understanding.<br><span>One subject at a time.</span></h1><p class="lead">A structured entry point to engineering notes, formula sheets, practice resources and topic-based formative assessment.</p><div class="academic-actions"><a class="btn" href="#library">Explore study library</a><a class="btn secondary" href="#practice">Start practice</a></div></div>
+<div class="academic-hero-note"><span class="tag green">LEARN · PRACTISE · REVIEW</span><h2>Academic work, organised.</h2><p>Use the library to establish concepts, practise retrieval and revisit explanations. Progress is stored locally in this browser.</p></div>
+</div></section>
+<section class="academic-stats container" aria-label="Academic centre overview">
+<div class="stat"><strong id="resourceCount">12</strong><span>Study resources</span></div><div class="stat"><strong id="subjectCount">12</strong><span>Subject areas</span></div><div class="stat"><strong id="questionCount">24</strong><span>Practice questions</span></div><div class="stat"><strong>4</strong><span>Engineering branches</span></div>
+</section>
+<section class="content" id="library"><div class="container">
+<div class="sectionhead"><div><div class="eyebrow">REFERENCE & REVISION</div><h2>Study library</h2><p>Find the existing subject PDFs by branch, semester, resource type or keyword.</p></div></div>
+<div class="academic-filters" role="search">
+<label class="academic-search">Search resources<input class="field" id="resourceSearch" type="search" placeholder="Try mathematics, circuits or structures"></label>
+<label>Branch<select class="field" id="branchFilter"><option value="">All branches</option><option value="CSE">CSE</option><option value="ECE">ECE</option><option value="Mech">Mechanical</option><option value="Civil">Civil</option></select></label>
+<label>Semester<select class="field" id="semesterFilter"><option value="">All semesters</option><option value="1">Semester 1</option><option value="2">Semester 2</option><option value="3">Semester 3</option><option value="4">Semester 4</option><option value="5">Semester 5</option><option value="6">Semester 6</option><option value="7">Semester 7</option><option value="8">Semester 8</option></select></label>
+<label>Resource type<select class="field" id="typeFilter"><option value="">All types</option><option>Notes</option><option>Formula Sheet</option><option>PYQ</option></select></label>
+</div>
+<div class="academic-results-head"><span id="resourceResultCount" class="small" aria-live="polite">Showing resources</span><a href="study-notes.html">Open combined study notes ↗</a></div>
+<div class="academic-resource-grid" id="resourceGrid"></div>
+</div></section>
+<section class="content academic-practice" id="practice"><div class="container">
+<div class="sectionhead"><div><div class="eyebrow">FORMATIVE ASSESSMENT</div><h2>Topic-based practice</h2><p>Answer a question, review its explanation and build a record of practice sessions.</p></div></div>
+<div class="practice-layout">
+<aside class="panel practice-controls"><h3>Choose a practice set</h3>
+<label>Engineering branch<select class="field" id="quizBranch"><option value="">All branches</option><option value="CSE">CSE</option><option value="ECE">ECE</option><option value="Mech">Mechanical</option><option value="Civil">Civil</option></select></label>
+<label>Subject<select class="field" id="quizSubject"><option value="">All subjects</option></select></label>
+<label>Difficulty<select class="field" id="quizDifficulty"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option></select></label>
+<button class="btn" id="startPractice" type="button">Start practice</button>
+<p class="small">Questions are formative practice items, not official past examination questions or graded assessments.</p>
+<div class="practice-history"><h4>Recent sessions</h4><div id="practiceHistory" class="small">No sessions recorded yet.</div></div>
+</aside>
+<section class="panel question-panel" aria-labelledby="questionHeading">
+<div class="question-meta"><span class="tag" id="questionTopic">Choose a practice set</span><span class="small" id="questionCounter">Not started</span></div>
+<div class="academic-progress" role="progressbar" aria-label="Practice progress" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" id="quizProgress"><span id="quizProgressFill"></span></div>
+<h3 id="questionHeading">Your practice session will appear here.</h3>
+<form id="answerForm"><fieldset id="answerOptions" class="academic-options"><legend class="small">Select one answer</legend></fieldset><button class="btn" id="checkAnswer" type="submit" disabled>Check answer</button></form>
+<div class="academic-feedback" id="answerFeedback" role="status" aria-live="polite" hidden></div>
+<div class="question-actions"><span class="small" id="sessionScore">Score: 0 / 0</span><button class="btn secondary" id="nextQuestion" type="button" hidden>Next question</button></div>
+</section>
+</div>
+</div></section>
+<section class="content"><div class="container academic-guidance-grid">
+<article class="card"><span class="tag">STUDY METHOD</span><h3>Learn actively</h3><p>Read a concept, close the notes, attempt retrieval and use the explanation to identify gaps. Revisit difficult topics after a delay.</p></article>
+<article class="card"><span class="tag green">ACADEMIC INTEGRITY</span><h3>Check the source</h3><p>Use the supplied study guides as learning aids. Confirm course-specific notation, syllabus coverage and examination requirements with your institution.</p></article>
+<article class="card"><span class="tag amber">CONTINUITY</span><h3>Keep your progress</h3><p>Bookmarks and practice history are stored in this browser only. They are not account-synchronised or backed up.</p></article>
+</div></section>
+</main>
+<footer class="academic-footer"><div class="container">etudiantassist · Academic Centre · Learn with structure. Build with intention.</div></footer>
+<script type="module" src="assets/js/academic.js?v=academic-centre-1"></script>
+</body></html>
