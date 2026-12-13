@@ -120,7 +120,8 @@ $("#sidebarToggle").addEventListener("click",()=>$("#workspaceSidebar").classLis
 $("#workspaceTheme").addEventListener("click",()=>{state.theme=state.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=state.theme;localStorage.setItem("etudiantassist-theme",state.theme);save()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#workspaceSidebar").classList.remove("open")});
 document.addEventListener("input",e=>{if(e.target.id==="binaryInput")updateBinary()});
-$("#workspaceImportFile").addEventListener("change",async e=>{
+document.addEventListener("change",async e=>{
+ if(e.target.id!=="workspaceImportFile")return;
  const file=e.target.files?.[0];if(!file)return;
  try{
   const backup=JSON.parse(await file.text());
