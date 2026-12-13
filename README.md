@@ -17,22 +17,22 @@ The [Academic Centre](https://prasiddhij.github.io/etudiantassist/academic.html)
 ```mermaid
 flowchart TD
     V[Visitor] --> H[index.html]
-    H --> CSS[assets/css/styles.css]
+    V --> A[academic.html]
+    V --> L[learn.html]
+    V --> W[workspace.html]
     H --> APP[assets/js/app.js]
     APP --> DATA[assets/js/data.js]
     A --> AJ[assets/js/academic.js]
     AJ --> QB[assets/js/question-bank.js]
     AJ --> DATA
-    APP --> STORE[Browser localStorage]
-    V --> L[learn.html]
     L --> LS[assets/js/learning.js]
     LS --> DATA
+    W --> WJ[assets/js/workspace.js]
+    WJ --> DATA
+    APP --> STORE[Browser localStorage]
+    AJ --> STORE
     LS --> STORE
-    V --> A[academic.html]
-    A --> AJ[assets/js/academic.js]
-    AJ --> QB[assets/js/question-bank.js]
-    AJ --> DATA
-    V --> W[workspace.html]
+    WJ --> STORE
     W --> WC[assets/css/workspace.css]
     W --> WJ[assets/js/workspace.js]
     WJ --> DATA
