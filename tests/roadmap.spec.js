@@ -75,7 +75,7 @@ test("research metadata can be locally reviewed before citation drafting",async(
  await page.getByRole("button",{name:"Save local review"}).click();
  await expect(page.locator("#researchGrid")).toContainText("LOCALLY REVIEWED");
  await page.getByRole("button",{name:"Prepare citation"}).click();
- await expect(page.locator("#citationOutput")).toContainText("Attention Is All You Need");
+ await expect(page.locator("#citationOutput")).toHaveValue(/Attention Is All You Need/);
 });
 
 test("literature matrix saves notes and exports a CSV",async({page})=>{
@@ -111,6 +111,7 @@ test("workspace backup merges imported data without deleting existing tasks",asy
   localStorage.setItem("etudiantassist-workspace-v1",JSON.stringify({tasks:[{id:"existing",title:"Existing task",subject:"Maths",due:"",priority:"Normal",done:false}],attempts:[],notes:[],savedProjects:[],skills:{},theme:"dark",lastView:"dashboard"}));
  });
  await page.goto("http://127.0.0.1:4173/workspace.html");
+ await page.locator('[data-view="dashboard"]').click();
  await page.getByRole("button",{name:"Import and merge backup"}).click();
  const backup={format:"etudiantassist-local-backup",version:1,workspace:{tasks:[{id:"imported",title:"Imported task",subject:"Physics",due:"",priority:"High",done:false}],attempts:[],notes:[],savedProjects:[],skills:{},theme:"dark"},bookmarks:["s1"],academicAttempts:[],researchReviews:{},literatureMatrix:[]};
  await page.locator("#workspaceImportFile").setInputFiles({name:"backup.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(backup))});
