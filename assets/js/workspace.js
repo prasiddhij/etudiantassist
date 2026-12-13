@@ -146,7 +146,7 @@ $("#workspaceImportFile").addEventListener("change",async e=>{
   const readStore=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||"null")??d}catch{return d}};
   const bookmarks=[...new Set([...readStore("etudiantassist-bookmarks",[]),...(Array.isArray(backup.bookmarks)?backup.bookmarks:[])])];localStorage.setItem("etudiantassist-bookmarks",JSON.stringify(bookmarks));
   if(backup.theme==="light"||backup.theme==="dark")localStorage.setItem("etudiantassist-theme",backup.theme);
-  localStorage.setItem("etudiantassist-academic-attempts",JSON.stringify(merge(readStore("etudiantassist-academic-attempts",[]),backup.academicAttempts,"date")));
+  localStorage.setItem("etudiantassist-academic-attempts",JSON.stringify(merge(readStore("etudiantassist-academic-attempts",[]),backup.academicAttempts,null)));
   localStorage.setItem("etudiantassist-literature-matrix-v1",JSON.stringify(merge(readStore("etudiantassist-literature-matrix-v1",[]),backup.literatureMatrix,"id")));
   localStorage.setItem("etudiantassist-research-reviews-v1",JSON.stringify({...((backup.researchReviews&&typeof backup.researchReviews==="object")?backup.researchReviews:{}),...readStore("etudiantassist-research-reviews-v1",{})}));
   document.documentElement.dataset.theme=localStorage.getItem("etudiantassist-theme")||state.theme;
