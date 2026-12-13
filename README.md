@@ -27,15 +27,12 @@ flowchart TD
     AJ --> DATA
     L --> LS[assets/js/learning.js]
     LS --> DATA
+    W --> WC[assets/css/workspace.css]
     W --> WJ[assets/js/workspace.js]
     WJ --> DATA
     APP --> STORE[Browser localStorage]
     AJ --> STORE
     LS --> STORE
-    WJ --> STORE
-    W --> WC[assets/css/workspace.css]
-    W --> WJ[assets/js/workspace.js]
-    WJ --> DATA
     WJ --> STORE
     DATA --> R[Study resources]
     DATA --> P[Project guides]
