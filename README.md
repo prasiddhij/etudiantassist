@@ -4,9 +4,6 @@
 **[Visit etudiantassist](https://prasiddhij.github.io/etudiantassist/)**
 The live site is published through GitHub Pages. If a deployment has just been updated, allow the Pages build to finish and refresh the site.
 
-## Application preview
-
-**[Open the live application](https://prasiddhij.github.io/etudiantassist/)** to explore the study library, project laboratory and active-recall learning interface.
 
 ## Academic Centre
 
