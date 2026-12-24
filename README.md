@@ -224,7 +224,7 @@ These are future directions, not claims about functionality already deployed. Th
 
 ## Contributing
 
-Contributions should keep the platform accessible, maintainable and transparent.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, accessibility expectations and the pull request checklist. Contributions should keep the platform accessible, maintainable and transparent.
 
 1. Keep changes focused and document new assumptions.
 2. Add or update tests for changed behaviour.
